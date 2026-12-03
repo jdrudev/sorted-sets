@@ -3,9 +3,12 @@
 ## Notes: An unofficial plugin for Sorted. Shows which items are saved in an equipment set.
 ## Author: jdrudev
 ## Version: @project-version@
+## X-Curse-Project-ID: 1849616
 ## IconTexture: Interface\Icons\INV_Shield_06
 ## Dependencies: Sorted
+## SavedVariables: SortedSetsDB
 
 Core.lua
 Column.lua
 Options.lua
+Prompt.lua
