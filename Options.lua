@@ -1,6 +1,6 @@
---[[ Jdru Sorted Sets: Options.lua
+--[[ Sorted Sets: Options.lua
 
-The page under Options > AddOns > Jdru Sorted Sets: what the addon does and
+The page under Options > AddOns > Sorted Sets: what the addon does and
 how to turn the column on. Uses the Settings API when the client has it, else the old
 Interface Options.
 ]]

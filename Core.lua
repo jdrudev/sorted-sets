@@ -1,13 +1,13 @@
---[[ Jdru Sorted Sets: Core.lua
+--[[ Sorted Sets: Core.lua
 
 The shared table (ns) and safe helpers. Every file gets ns as the second value of "...".
 ]]
 
 local _, ns = ...
 
-ns.TITLE = "Jdru Sorted Sets"
+ns.TITLE = "Sorted Sets"
 ns.TAGLINE = "Shows which items are saved in an equipment set, as a column in Sorted."
-ns.DESCRIPTION = "Adds a Set column to the Sorted bag addon. Items saved in an equipment set show the set icon."
+ns.DESCRIPTION = "An unofficial plugin for the Sorted bag addon. Adds a Set column: items saved in an equipment set show the set icon."
 ns.ADDON_ICON = "Interface\\Icons\\INV_Shield_06" -- keep in step with the .toc IconTexture
 ns.CHAT_PREFIX = "|cffffd100" .. ns.TITLE .. ":|r "
 

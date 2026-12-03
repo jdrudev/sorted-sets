@@ -1,6 +1,6 @@
 ## Interface: 16001
-## Title: Jdru Sorted Sets
-## Notes: Shows which items are saved in an equipment set, as a column in Sorted.
+## Title: Sorted Sets
+## Notes: An unofficial plugin for Sorted. Shows which items are saved in an equipment set.
 ## Author: jdrudev
 ## Version: @project-version@
 ## IconTexture: Interface\Icons\INV_Shield_06

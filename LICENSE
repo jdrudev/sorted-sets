@@ -22,7 +22,11 @@ SOFTWARE.
 
 ---
 
-The MIT license covers Jdru Sorted Sets's own code and documentation. World of
+The MIT license covers Sorted Sets's own code and documentation. World of
 Warcraft, its game data, names, icons and artwork belong to Blizzard
 Entertainment and are used under Blizzard's AddOn policy, not under this
 license.
+
+Sorted Sets is an unofficial plugin for the Sorted addon and is not made by
+Sorted's author. It uses only Sorted's public plugin API and contains none of
+Sorted's code or artwork.

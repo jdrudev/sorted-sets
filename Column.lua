@@ -1,4 +1,4 @@
---[[ Jdru Sorted Sets: Column.lua
+--[[ Sorted Sets: Column.lua
 
 Adds the Set column to Sorted through its public API (LibStub "Sorted.").
 
@@ -10,6 +10,8 @@ changes; when sets change we ask it to rerun it for every slot.
 
 local _, ns = ...
 
+-- From before the rename. Sorted saves which columns are on by this key, and the jdru* item
+-- fields below are saved by Sorted too: changing either would lose them. Players never see them.
 local KEY = "JDRU_SORTED_SETS"
 local UNKNOWN_ICON = "Interface\\Icons\\INV_Misc_QuestionMark"
 

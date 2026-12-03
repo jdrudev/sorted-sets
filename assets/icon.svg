@@ -1,9 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
-  <!-- glyph: shield -->
-  <rect width="128" height="128" rx="28" fill="#0A7AFF"/>
+  <!-- glyph: gear-set -->
+  <rect width="128" height="128" rx="28" fill="#B35C00"/>
   <g fill="#FFFFFF">
-    <path d="M64 22 L100 34 V62 C100 84 84 98 64 108 C44 98 28 84 28 62 V34 Z"/>
-    <rect x="59" y="42" width="10" height="44" rx="5" fill="#0A7AFF"/>
-    <rect x="45" y="53" width="38" height="10" rx="5" fill="#0A7AFF"/>
+    <path d="M42 50 V38 C42 25 51 16 64 16 C77 16 86 25 86 38 V50 Z"/>
+    <rect x="48" y="33" width="32" height="7" rx="3.5" fill="#B35C00"/>
+    <rect x="60.5" y="33" width="7" height="17" rx="2"/>
+    <path d="M44 58 C51 63 57 65 64 65 C71 65 77 63 84 58 L87 92 C87 104 77 112 64 112 C51 112 41 104 41 92 Z"/>
+    <path d="M22 76 C22 64 30 56 42 56 L45 76 Z"/>
+    <path d="M106 76 C106 64 98 56 86 56 L83 76 Z"/>
+    <rect x="61.5" y="72" width="5" height="32" rx="2.5" fill="#B35C00"/>
   </g>
 </svg>

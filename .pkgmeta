@@ -1,5 +1,5 @@
 # Releases are built by .github/workflows/release.yml
-package-as: JdruSortedSets
+package-as: SortedSets
 
 # Without this the packager writes its own CHANGELOG.md from the git log
 manual-changelog:
