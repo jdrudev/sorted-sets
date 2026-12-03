@@ -29,17 +29,28 @@ end
 
 local bankOpen = false
 
--- Set name -> icon, for this character's sets
-local function SetIcon(name)
+-- Set name -> icon, for this character's sets. Read once, then kept until the sets
+-- change (EQUIPMENT_SETS_CHANGED below), rather than for every item on every refresh.
+local icons
+
+local function ReadIcons()
+    icons = {}
     local ES = C_EquipmentSet
-    if not (ES and ES.GetEquipmentSetIDs and ES.GetEquipmentSetInfo) then return nil end
+    if not (ES and ES.GetEquipmentSetIDs and ES.GetEquipmentSetInfo) then return end
     local ok, ids = pcall(ES.GetEquipmentSetIDs)
-    if not ok or type(ids) ~= "table" then return nil end
+    if not ok or type(ids) ~= "table" then return end
     for _, id in ipairs(ids) do
         local ok2, setName, icon = pcall(ES.GetEquipmentSetInfo, id)
-        if ok2 and ns.Plain(setName) == name then return ns.Plain(icon) end
+        setName, icon = ok2 and ns.Plain(setName), ok2 and ns.Plain(icon)
+        if type(setName) == "string" and icon then icons[setName] = icon end
     end
-    return nil
+end
+
+local function SetIcon(name)
+    if not icons then ReadIcons() end
+    local icon = icons[name]
+    if not next(icons) then icons = nil end -- none read yet (sets still loading): try again next time
+    return icon
 end
 
 -- The set names in "A, B" as a list
@@ -145,6 +156,8 @@ ev:SetScript("OnEvent", function(_, event)
     elseif event == "BANKFRAME_CLOSED" then
         bankOpen = false
         return
+    elseif event == "EQUIPMENT_SETS_CHANGED" or event == "PLAYER_ENTERING_WORLD" then
+        icons = nil -- read again on next use
     end
     Refresh()
 end)
