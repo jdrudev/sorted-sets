@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <!-- glyph: shield -->
+  <rect width="128" height="128" rx="28" fill="#0A7AFF"/>
+  <g fill="#FFFFFF">
+    <path d="M64 22 L100 34 V62 C100 84 84 98 64 108 C44 98 28 84 28 62 V34 Z"/>
+    <rect x="59" y="42" width="10" height="44" rx="5" fill="#0A7AFF"/>
+    <rect x="45" y="53" width="38" height="10" rx="5" fill="#0A7AFF"/>
+  </g>
+</svg>
