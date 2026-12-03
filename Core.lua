@@ -11,6 +11,11 @@ ns.DESCRIPTION = "An unofficial plugin for the Sorted bag addon. Adds a Set colu
 ns.ADDON_ICON = "Interface\\Icons\\INV_Shield_06" -- keep in step with the .toc IconTexture
 ns.CHAT_PREFIX = "|cffffd100" .. ns.TITLE .. ":|r "
 
+-- A "Sets" category in Sorted's own export format (Tooltip Search for "Equipment Sets").
+-- Sorted's API can't add a category, so players paste this into Sorted's Categories > Import.
+-- "version" is the export format Sorted wrote it in, not Sorted's addon version.
+ns.CATEGORY_STRING = [=[{["attributes"]={["TOOLTIP"]={[1]={["str"]="Equipment Sets"}}},["name"]="Sets",["icon"]="ability_dualwield",["version"]="2.3.5"}]=]
+
 ---------------------------------------------------------------------------
 -- Safe helpers
 ---------------------------------------------------------------------------
@@ -47,3 +52,31 @@ function ns.Call(fn, ...)
 end
 
 function ns.Print(text) print(ns.CHAT_PREFIX .. text) end
+
+---------------------------------------------------------------------------
+-- The copy box: a read-only box holding ns.CATEGORY_STRING. Clicking it selects
+-- the whole string, ready for Ctrl+C; anything typed puts the string back.
+---------------------------------------------------------------------------
+function ns.CopyBox(parent, width)
+    local ok, box = pcall(CreateFrame, "EditBox", nil, parent, "InputBoxTemplate")
+    if not ok then
+        box = CreateFrame("EditBox", nil, parent)
+        box:SetFontObject(ChatFontNormal)
+    end
+    box:SetSize(width, 22)
+    box:SetAutoFocus(false)
+    local function Reset(self)
+        self:SetText(ns.CATEGORY_STRING)
+        self:SetCursorPosition(0)
+    end
+    Reset(box)
+    box:SetScript("OnTextChanged", function(self, userInput)
+        if userInput then Reset(self); self:HighlightText() end
+    end)
+    box:SetScript("OnEditFocusGained", function(self) self:HighlightText() end)
+    box:SetScript("OnEditFocusLost", function(self) self:HighlightText(0, 0) end)
+    box:SetScript("OnMouseUp", function(self) self:HighlightText() end)
+    box:SetScript("OnEscapePressed", function(self) self:ClearFocus() end)
+    box:SetScript("OnEnterPressed", function(self) self:ClearFocus() end)
+    return box
+end

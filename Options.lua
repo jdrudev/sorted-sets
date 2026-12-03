@@ -1,7 +1,7 @@
 --[[ Sorted Sets: Options.lua
 
-The page under Options > AddOns > Sorted Sets: what the addon does and
-how to turn the column on. Uses the Settings API when the client has it, else the old
+The page under Options > AddOns > Sorted Sets: what the addon does, how to
+turn the column on, and the Sets category to import into Sorted. Uses the Settings API when the client has it, else the old
 Interface Options.
 ]]
 
@@ -40,8 +40,18 @@ local function Build()
     desc:SetPoint("RIGHT", f, "RIGHT", -24, 0)
 
     local how = Text(f, "GameFontNormal", desc, -18, "Turning the column on")
-    Text(f, "GameFontHighlight", how, -8,
+    local column = Text(f, "GameFontHighlight", how, -8,
         "Open your bags, right-click a column heading and tick |cffffd100Equipment Set (Set)|r under Columns.")
+
+    -- the Sets category: Sorted can't take one from an addon, so the player imports it
+    local cat = Text(f, "GameFontNormal", column, -18, "A Sets category for Sorted")
+    local copy = Text(f, "GameFontHighlight", cat, -8,
+        "Copy this, then in Sorted's settings go to |cffffd100Categories > Import|r.")
+    local box = ns.CopyBox(f, 420)
+    box:SetPoint("TOPLEFT", copy, "BOTTOMLEFT", 6, -6) -- the box's border art reaches past its left edge
+    local after = Text(f, "GameFontHighlight", copy, -36,
+        "Then move Sets above Armor and Weapons, and group your bags by Category.")
+    after:SetPoint("RIGHT", f, "RIGHT", -24, 0)
     return f
 end
 

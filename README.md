@@ -34,14 +34,22 @@ World of Warcraft\_forever_\Interface\AddOns\
 
 ## Tip: a Sets category
 
-Sorted can also group set items on their own, without this plugin. Make a category in Sorted,
-add **Tooltip Search** with the text `Equipment Sets`, and move the category before Armor and
-Weapons (an item goes in the first category it matches). Then group by **Category**.
+Sorted can also group set items on their own. The first time you log in with Sorted Sets, it
+offers a ready-made **Sets** category to copy. It's also on the options page.
+
+1. Copy the category text (click it, then Ctrl+C):
+   ```
+   {["attributes"]={["TOOLTIP"]={[1]={["str"]="Equipment Sets"}}},["name"]="Sets",["icon"]="ability_dualwield",["version"]="2.3.5"}
+   ```
+2. In Sorted's settings, go to **Categories > Import** and paste it.
+3. Move Sets before Armor and Weapons (an item goes in the first category it matches), then group by **Category**.
+
 After saving a set, type `/reload` so Sorted rereads the tooltips.
 
 ## Options
 
-Go to **Options > AddOns > Sorted Sets**. There's nothing to set: the page only says how to turn the column on.
+Go to **Options > AddOns > Sorted Sets**. There's nothing to set: the page says how to turn the column
+on, and has the Sets category to copy.
 
 ## Is something wrong?
 
