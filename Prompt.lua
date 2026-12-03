@@ -73,10 +73,15 @@ local function Build()
     -- Escape closes it, as it does other dialogs
     if UISpecialFrames then table.insert(UISpecialFrames, "SortedSetsPrompt") end
     f:SetScript("OnHide", function(self)
-        -- also runs when the whole UI is hidden (Alt+Z, a cinematic): that isn't closing it
-        if not self:IsShown() then Seen() end
+        -- also runs when the whole UI is hidden (Alt+Z, a cinematic) and when combat
+        -- tucks it away: neither is closing it
+        if not self:IsShown() and not ns.HidingForCombat then Seen() end
     end)
     f:Hide()
+    ns.HideInCombat(f, function(frame)
+        frame:Show()
+        frame.box:SetFocus()
+    end)
     return f
 end
 
